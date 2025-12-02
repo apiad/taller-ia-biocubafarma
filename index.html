@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title></title>
+    <link rel="stylesheet" href="dist/reset.css">
+    <link rel="stylesheet" href="dist/reveal.css" />
+    <link rel="stylesheet" href="css/slides-extended.css" />
+    <link rel="stylesheet" href="dist/theme/black.css" id="theme" />
+    <link rel="stylesheet" href="plugin/highlight/zenburn.css" />
+    <link rel="stylesheet" href="plugin/customcontrols/style.css">
+
+
+
+    <script defer src="dist/fontawesome/all.min.js"></script>
+
+    <script type="text/javascript">
+        function pageInIframe() {
+            return (window.location !== window.parent.location);
+        }
+
+        let forgetPop = true;
+        function onPopState(event) {
+            if(forgetPop){
+                forgetPop = false;
+            } else if( pageInIframe()) {
+                parent.postMessage(event.target.location.href, "app://obsidian.md");
+            }
+        }
+        window.onpopstate = onPopState;
+        window.onmessage = event => {
+            if(event.data == "reload"){
+                window.document.location.reload();
+            }
+            forgetPop = true;
+        }
+
+        function fitElements() {
+            const itemsToFit = document.getElementsByClassName('fitText');
+            for (const item in itemsToFit) {
+                if (Object.hasOwnProperty.call(itemsToFit, item)) {
+                    const element = itemsToFit[item];
+                    fitElement(element, 1, 1000);
+                    element.classList.remove('fitText');
+                }
+            }
+        }
+
+        function fitElement(element, start, end) {
+
+            let size = (end + start) / 2;
+            element.style.fontSize = `${size}px`;
+
+            if (Math.abs(start - end) < 1) {
+                while (element.scrollHeight > element.offsetHeight) {
+                    size--;
+                    element.style.fontSize = `${size}px`;
+                }
+                return;
+            }
+
+            if (element.scrollHeight > element.offsetHeight) {
+                fitElement(element, start, size);
+            } else {
+                fitElement(element, size, end);
+            }
+        }
+
+
+        document.onreadystatechange = () => {
+            fitElements();
+            if (document.readyState === 'complete') {
+                if (pageInIframe() && window.location.href.indexOf("?export") != -1){
+                    parent.postMessage(event.target.location.href, "app://obsidian.md");
+                }
+                if (window.location.href.indexOf("print-pdf") != -1){
+                    let stateCheck = setInterval(() => {
+                        clearInterval(stateCheck);
+                        window.print();
+                    }, 250);
+                }
+            }
+        };
+    </script>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides"><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Taller de Inteligencia Artificial
+
+#### Dr.C. Alejandro Piad Morffics
+
+#### Lic. Alejandro Beltán Varela
+
+#### MatCom, UH.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### [AI Cuba.org](https://aicuba.org)
+
+<img src="Pasted image 20251202042648.png" alt="" style="width: 450px; object-fit: fill">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## BLOQUE 1
+### Perspectivas Generales
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### La Nueva Era
+
+**Noviembre 2022: El Detonante**
+
+- **ChatGPT:** Producto de más rápida adopción en la historia.
+- **La Promesa:** Automatización cognitiva a escala.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### ¿Qué ha cambiado?
+
+Antes programábamos reglas. Ahora gestionamos **capacidades**.
+
+- Resumir.
+- Sintetizar.
+- Traducir.
+- Estructurar conocimiento.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### La IA está en todas partes
+
+-   **En tu teléfono:** Reconocimiento facial, asistentes de voz, sugerencias de teclado.
+-   **En YouTube/Netflix:** Recomendaciones personalizadas de contenido.
+-   **En los aviones:** Piloto automático, optimización de rutas, mantenimiento predictivo.
+-   **En la medicina:** Diagnóstico por imagen, descubrimiento de fármacos, asistentes quirúrgicos.
+-   **En tu banco:** Detección de fraude, análisis de riesgo crediticio.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Definición de IA
+
+> Solución computacional a problemas que, al ser resueltos por humanos, requieren inteligencia.
+
+Ej: percepción, razonamiento, aprendizaje, comunicación, ...
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### El Test de Turing
+
+De: **Pensar y actuar como humanos**
+
+A: **Pensar y actuar racionalmente**
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Tipos de IA
+
+**IA Débil (ANI - Artificial Narrow Intelligence)**
+
+- Especialista en una tarea (Ajedrez, Clima, Recomendaciones).
+- _Es lo que tenemos hoy._
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+**IA Fuerte (AGI - Artificial General Intelligence)**
+
+- Capacidad cognitiva general humana.
+- _Es la meta futura._
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Breve Historia de la IA
+
+- **1950:** Alan Turing y el Test de Turing.
+- **1956:** Conferencia de Dartmouth (Nacimiento del campo).
+- **60s-80s:** Inviernos de la IA (Expectativas vs Realidad).
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Historia Moderna
+
+- **90s-00s:** Big Data e Internet (IA Industrial).
+- **2010s:** Revolución del Deep Learning (Redes Neuronales).
+- **2023:** Era de los LLMs (IA Generativa masiva).
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### El Mapa de Técnicas: Las 5 Ramas
+
+No todo es un Chatbot. La IA es un campo vasto con herramientas específicas para problemas específicos.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Búsqueda Heurística
+
+**El "GPS" de la IA**
+
+- **Objetivo:** Encontrar la mejor ruta o solución en un mar de posibilidades.
+- **No aprende, calcula:** Explora caminos basándose en reglas y estimaciones ("heurísticas").
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+**Casos de Uso:**
+
+- Logística y Rutas (Google Maps).
+- Juegos Clásicos (Ajedrez de los 90s).
+- Planificación de horarios y recursos.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Machine Learning
+
+**Detectando Patrones**
+
+- **Objetivo:** Predecir el futuro basándose en datos del pasado.
+- **Paradigma:** No programamos reglas, el sistema las infiere de los datos.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+**Casos de Uso:**
+
+- Recomendaciones de Netflix/Spotify.
+- Detección de fraude bancario.
+- Predicción de ventas o fallos de maquinaria.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Representación del Conocimiento
+
+**La Lógica y el Razonamiento**
+
+- **Objetivo:** Estructurar la información para que una máquina pueda razonar.
+- **Estructura:** Ontologías, Grafos de Conocimiento y Reglas Lógicas (`Si A y B -> C`).
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+**Casos de Uso:**
+
+- Diagnóstico médico experto.
+- Google Knowledge Graph (el cuadro a la derecha en las búsquedas).
+- Sistemas legales y normativos.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Procesamiento de Señales
+
+**Ojos y Oídos Digitales**
+
+- **Objetivo:** Entender el mundo físico (imágenes y audio) convirtiéndolo en datos.
+- **Visión por Computadora + Procesamiento de Audio.**
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+**Casos de Uso:**
+
+- FaceID (Desbloqueo facial).
+- Diagnóstico por Rayos X.
+- Transcripción automática (Speech-to-Text).
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Procesamiento de Lenguaje Natural (NLP)
+
+**La Comunicación Humana**
+
+- **Objetivo:** Que las máquinas lean, entiendan y generen lenguaje humano.
+- **Evolución:** De reglas gramaticales a modelos probabilísticos (LLMs).
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+**Casos de Uso:**
+
+- Traductores automáticos (Google Translate).
+- Análisis de sentimiento en redes sociales.
+- IA **Generativa** (ChatGPT, Gemini).
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## BLOQUE 2
+### LLMs y Prompt Engineering
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Anatomía de un LLM
+
+**Large Language Model**
+
+- No es una base de datos de hechos.
+- Es un modelo probabilístico que predice el siguiente token (sílaba/palabra).
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### ¿Qué es un LLM?
+
+En esencia, es un algoritmo de completamiento de texto.
+
+Dado un texto de entrada, predice el texto más probable que vendría a continuación.
+
+**¡Solo eso!**
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+Completar **correctamente** un texto arbitrario requiere un nivel de inteligencia general:
+
+- Reconocer entidades y relaciones
+- Detectar intenciones
+- Identificar y modificar estilos
+- Interpretar instrucciones
+- Hacer razonamientos deductivos e inductivos
+- ...
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### La Magia de los Embeddings
+
+¿Cómo entiende la máquina el significado?
+
+- Convierte palabras en números (vectores).
+- Permite matemáticas semánticas:
+- `Rey - Hombre + Mujer = Reina`
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Cómo se hace un LLM
+
+1. **Pre-entrenamiento:** Leer todo Internet (aprender patrones y gramática). Costoso y lento.
+2. **Ajuste de instrucciones:** Aprender a seguir instrucciones (formato Pregunta-Respuesta).
+3. **Ajuste de alineación (RLHF):** Alineación con feedback humano (ética, seguridad y utilidad).
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<img src="Spaces/MatCom/LLM Training/Pasted image 20250522062216.png" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Esto significa...
+
+- Un LLM siempre responde condicionado a cierto prefijo de texto.
+- Un LLM no tiene "memoria" de la conversación, en todo momento recibe el historial completo de conversación.
+- Un LLM tiene un límite de contexto, no puede "recordar" todo.
+- Toda ilusión de razonamiento es eso, una ilusión.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### La Naturaleza de la IA Generativa
+
+**Ingeniería de Software Tradicional:**
+
+- Determinista.
+- Si A entonces B.
+- Se **construye**.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### La Naturaleza de la IA Generativa
+
+**Trabajo con LLMs:**
+
+- Estocástico (Probabilístico).
+- Caja Negra.
+- Se **descubre**.
+
+> Interactuar con un LLM es más parecido a un experimento científico (prueba y error) que a la ingeniería civil.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Asistentes Generales (Chatbot)
+
+**Líderes Closed Source (USA):**
+
+-   **ChatGPT (OpenAI):** El estándar, versátil y conversacional.
+-   **Gemini (Google):** Integrado con el ecosistema Google, multimodal.
+-   **Claude (Anthropic):** Enfocado en seguridad, ética y razonamiento.
+-   **Grok (xAI):** Humorístico, acceso a información en tiempo real de X.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Asistentes Generales (Chatbot)
+
+**Líderes Open Source:**
+
+-   **Llama (Meta/Facebook):** El estándar abierto de occidente, impulsa la comunidad.
+-   **DeepSeek (DeepSeek AI):** Modelos chinos potentes, eficientes en programación.
+-   **Qwen (Alibaba Cloud):** Modelos chinos de alto rendimiento, multilingües.
+-   **Kimi (Moonshot AI):** Modelo chino con gran ventana de contexto para documentos extensos.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### ¿Por qué Prompt Engineering?
+
+Es la disciplina necesaria para **domar la aleatoriedad**.
+
+Buscamos pasar de resultados aleatorios a resultados:
+
+1. Efectivos.
+2. Consistentes.
+3. Seguros.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Principios del Prompt Engineering
+
+1. El contexto es esencial.
+2. Mantén el foco.
+3. Pensar requiere hablar. 
+4. Más no siempre es mejor.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<img src="Spaces/MatCom/LLM Training/Pasted image 20250522062445.png" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<img src="Spaces/MatCom/LLM Training/Pasted image 20250522062704.png" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Técnica 1: Roles (Persona)
+
+**Concepto:** Los LLMs son actores entrenados con todo el texto humano. Si no les das un personaje, serán genéricos.
+
+**Prompt:** _"Actúa como un experto en Marketing Digital con 10 años de experiencia..."_
+
+**Resultado:** Mejora el tono, el vocabulario técnico y la estructura.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Técnica 2: Few-Shot (Ejemplos)
+
+**Concepto:** La mejor forma de explicar algo no es con reglas, sino con ejemplos. Cuando una breve explicación falla, añadir ejemplos ayuda a reducir la ambigüedad.
+
+**Prompt:**  _"Clasifica estos textos. Ejemplo 1: 'Odio esto' -> Negativo. Ejemplo 2: 'Es genial' -> Positivo. Clasifica: 'No está mal' -> ?"_
+
+**Resultado:** Reduce la ambigüedad drásticamente.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Técnica 3: Chain of Thought (CoT)
+
+**El Problema:** Los LLM fallan en problemas de lógica o matemáticas porque intentan adivinar la respuesta inmediatamente.
+
+**La Solución:** Pide al LLM que genere primero una secuencia de razonamiento, y luego la respuesta. Usa frases como _"Piensa paso a paso"_.
+
+**Resultado:** Fuerza al modelo a generar razonamiento explícito antes de dar la respuesta final, reduciendo errores.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Técnica 4: Extracción Estructurada
+
+**Concepto:** Pide al LLM que genere una salida en un formato específico (CSV, JSON, código fuente).
+
+**Importancia:** Permite conectar la salida del LLM con otras aplicaciones no basadas en LLMs.
+
+**Ejemplo de Prompt:**
+_"Extrae el nombre, edad y ciudad de la siguiente frase en formato JSON: 'Juan tiene 30 años y vive en Madrid.'"_
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Técnica 5: Reflexión
+
+**Concepto:** Después de una respuesta, pide al LLM que critique su propia respuesta y dé argumentos a favor y en contra.
+
+**Importancia:** Varias iteraciones de este proceso pueden llevar a resultados mucho más robustos.
+
+**Ejemplo de Prompt:**
+_"Analiza tu respuesta anterior. ¿Qué puntos fuertes tiene? ¿Qué debilidades podrías identificar? ¿Cómo la mejorarías?"_
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Algunas Recomendaciones
+
+- Los principios importan más que las técnicas y las herramientas.
+- El 80% de un buen prompt es simplemente sentido común.
+- No hay sustituto para la experimentación.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Tipos de Herramientas Construidas con LLMs
+
+**Más allá del Chatbot Conversacional:**
+
+-   **Chatbots Especializados:**
+    -   Interacción conversacional fluida.
+    -   Conocimiento de un dominio específico.
+    -   Capacidad de subir y analizar documentos.
+    -   Generación de gráficos y resúmenes.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Herramientas Personalizadas
+
+-   **Buscadores Inteligentes:** Respuestas directas y contextualizadas.
+-   **Generadores de Contenido:** Diapositivas, documentos, informes, emails.
+-   **Asistentes de Programación:** Autocompletado, depuración, generación de código.
+-   **Creación Multimedia:** Generación de imágenes (text-to-image) y sonido (text-to-audio).
+-   **Automatización de Procesos:** Integración con APIs para ejecutar tareas complejas.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Herramientas de Investigación
+
+**Perplexity.ai**
+
+-   **Descripción:** Un buscador conversacional que utiliza IA para responder preguntas directamente, citando sus fuentes.
+-   **Casos de Uso:**
+    -   Investigación rápida de temas.
+    -   Verificación de hechos con referencias.
+    -   Obtener resúmenes de artículos o noticias.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+**Google Scholar AI**
+
+-   **Descripción:** Herramienta que resume papers académicos y explica conceptos complejos encontrados en los resultados de búsqueda.
+-   **Casos de Uso:**
+    -   Entender rápidamente la esencia de investigaciones científicas.
+    -   Explorar literatura académica de manera más eficiente.
+    -   Obtener explicaciones simplificadas de terminología técnica.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+**NotebookLM (Google)**
+
+-   **Descripción:** Permite subir tus propios documentos (PDFs, notas, etc.) y chatear *solo* con esa información, actuando como un asistente de investigación personal.
+-   **Casos de Uso:**
+    -   Analizar grandes volúmenes de documentación interna o personal.
+    -   Generar resúmenes, ideas o podcasts de audio basados en tus propios documentos.
+    -   Preparar material de estudio o presentaciones a partir de fuentes específicas.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Herramientas de Creación
+
+**Lex.page**
+
+-   **Descripción:** Un procesador de texto potenciado por IA que asiste en la escritura, ayudando a superar el bloqueo creativo y mejorar la redacción.
+-   **Casos de Uso:**
+    -   Generación de ideas para artículos, informes o correos electrónicos.
+    -   Redacción de borradores iniciales de contenido.
+    -   Mejora de la fluidez, estilo y gramática de la escritura.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+**Napkin.ai**
+
+-   **Descripción:** Una herramienta de visualización de ideas que convierte texto en diagramas y gráficos explicativos de forma rápida y sencilla.
+-   **Casos de Uso:**
+    -   Creación de mapas mentales y diagramas de flujo para organizar pensamientos.
+    -   Visualización de estructuras de proyectos, procesos o conceptos complejos.
+    -   Generación de gráficos y esquemas para presentaciones o documentos.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## BLOQUE 3
+
+### Producción y Futuro
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### La Trampa del Ingeniero
+
+**El Error Común:**
+
+- Saltar directamente a la solución técnica: _"Necesito un chatbot local con Llama 3, LangChain y LangGraph, Kubernetes, MongoDB, ..."._
+
+**El Riesgo:** Construir algo que funciona técnicamente pero nadie necesita.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### El Enfoque Correcto: Design Thinking
+
+1. **Empatizar:** ¿Qué le duele al usuario realmente?
+2. **Definir:** ¿Cuál es el problema raíz?
+3. **Idear:** ¿Es la IA la mejor solución o basta un Excel?
+4. **Prototipar:** Implementar la solución más pequeña posible (ej, prompts).
+5. **Evaluar:** Poner en manos del usuario real.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Oportunidad 1: Chatbot de Atención al Cliente
+
+**El Problema:** Clientes preguntando "¿dónde está mi pedido?" repetidamente.
+
+**La Solución:**
+
+- Búsqueda y recomendación de productos.
+- Tracking de envíos automático.
+- Plataforma: Web o Telegram.
+
+_Complejidad:_ **Baja**
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Oportunidad 2: Asistente de Estudios de Mercado
+
+**El Problema:** Analizar manualmente precios de 20 competidores.
+
+**La Solución:**
+
+- Análisis automático de productos competidores.
+- Sugerencia de precios (Dónde y cuándo vender).
+
+_Complejidad:_ **Media**
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Oportunidad 3: Asistente de Marketing Digital
+
+**El Problema:** Crear contenido diferente para LinkedIn, Instagram y Twitter.
+
+**La Solución:**
+
+- Generación de mensajes multimedia (Texto + Imagen).
+- Optimización de tono por canal.
+
+_Complejidad:_ **Media**
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Oportunidad 4: Analítica de Datos
+
+**El Problema:** Miles de comentarios de clientes sin leer.
+
+**La Solución:**
+
+- Procesamiento masivo de opiniones.
+- Reportes automáticos de fallos e incidencias recurrentes.
+
+_Complejidad:_ **Media**
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Oportunidad 5: Gestión del Conocimiento
+
+**El Problema:** "Nadie lee los manuales PDF".
+
+**La Solución:**
+
+- Repositorio corporativo inteligente.
+- Chat Q&A sobre documentación técnica interna.
+
+_Complejidad:_ **Media**
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Oportunidad 6: Dashboard Corporativo
+
+**El Problema:** Datos dispersos y reportes estáticos.
+
+**La Solución:**
+
+- Visualización inteligente de métricas.
+- Generación automática de reportes de negocio ("Explícame por qué bajaron las ventas").
+
+_Complejidad:_ **Alta**
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## ¿Cómo lo hacemos?
+### Fase 1 - RAG
+
+**Retrieval Augmented Generation (Cerebro Externo)**
+* **Problema:** El LLM no conoce tus datos privados ni hechos recientes.
+* **Solución:** Conectar el modelo a una base de datos (PDFs, Excels).
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Fase 2: Herramientas Externas
+
+**El LLM con Manos**
+* **Problema:** El LLM vive encerrado en una caja de texto.
+* **Solución:** Darle acceso a APIs.
+    * Calculadora.
+    * Clima.
+    * Consulta de Inventario (SQL).
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Fase 3: Agentes Autónomos
+
+**La Autonomía**
+* Ciclo: **Pensar `$\rightarrow$` Actuar `$\rightarrow$` Observar `$\rightarrow$` Repetir.**
+* Capacidad de ejecutar secuencias complejas sin intervención humana.
+
+**Cambio de Paradigma:**
+* De **GUI** (Interfaz Gráfica) a **LUI** (Interfaz Lingüística).
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### El Riesgo de los Agentes: "Bugs Semánticos"
+
+En el software tradicional, el código falla (Error 500).
+
+En los agentes:
+* El código funciona perfectamente.
+* La IA "entendió mal" la intención.
+* **Resultado:** Reservó un vuelo a la ciudad equivocada o borró el archivo incorrecto.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Despliegue: API vs. Local
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+**Opción API (OpenAI/Anthropic)**
+* Fácil de empezar.
+* Pago por uso.
+* **Riesgo:** Privacidad de datos corporativos.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+**Opción Local (Open Source)**
+* Privacidad total.
+* Control total.
+* **Reto:** Requiere infraestructura.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Soberanía de Datos
+
+No se trata solo de privacidad, sino de cultura.
+
+**Ejemplo: Cecilia**
+* Modelo de lenguaje cubano.
+* Entrenado con datos y cultura local para evitar sesgos de modelos extranjeros.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Matemática de Costos (Local)
+
+¿Cuánto cuesta correr un modelo "gratis"?
+
+**La Fórmula de VRAM:**
+`$VRAM = (\text{Parámetros} \times \text{Precisión}) + \text{Caché}$`
+
+**La Realidad:**
+* Modelo 70B Parámetros `$\approx$` **140GB VRAM**.
+* Necesitas servidores tipo NVIDIA H100 (>$30k USD).
+* *Conclusión:* API para validar, Local para escalar.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Estrategias de Despliegue: Del Prototipo a la Producción
+
+*   **Validación Rápida (API-First):**
+    *   Inicio rápido, bajo costo inicial.
+    *   Acceso a modelos de vanguardia sin infraestructura.
+    *   **Riesgo:** Dependencia de terceros, privacidad de datos.
+    *   **Uso:** Pruebas de concepto, MVPs.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+*   **Despliegue Híbrido (API + Local):**
+    *   Flexibilidad, datos sensibles en local.
+    *   Modelos de propósito general vía API.
+    *   **Reto:** Mayor complejidad de gestión.
+    *   **Uso:** Privacidad específica, optimización de costos.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+*   **Soberanía Total (On-Premise/Local):**
+    *   Control total de datos y modelos.
+    *   Personalización profunda, seguridad máxima.
+    *   **Reto:** Alta inversión inicial, mantenimiento complejo.
+    *   **Uso:** Datos sensibles (salud), requisitos regulatorios.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Consideraciones de Costo: Más Allá del Hardware
+
+*   **1. Licenciamiento y APIs:**
+    *   **Modelos Propietarios:** Pago por token, por características.
+    *   **Modelos Open Source:** Gratuitos, pero pueden requerir licencias comerciales.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+*   **2. Infraestructura (Local):**
+    *   **Hardware:** GPUs (NVIDIA H100/A100), servidores.
+    *   **Operación:** Energía, refrigeración, mantenimiento.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+*   **3. Desarrollo y Mantenimiento:**
+    *   **Talento:** Ingenieros de ML, DevOps, Prompt Engineers.
+    *   **Integración:** Con sistemas existentes (APIs, bases de datos).
+    *   **Monitoreo:** Rendimiento, uso de recursos, alucinaciones.
+    *   **Actualización:** Re-entrenamiento, ajuste de modelos.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+*   **4. Costos de Datos:**
+    *   **Adquisición:** Compra de datasets específicos.
+    *   **Etiquetado:** Human-in-the-loop para calidad.
+    *   **Almacenamiento:** Gestión de grandes volúmenes.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Limitaciones de la IA Generativa
+
+- **Alucinaciones / Errores:** Los modelos pueden generar información incorrecta o inventada.
+- **Sesgos:** Heredan sesgos de los datos de entrenamiento, lo que puede llevar a respuestas discriminatorias o injustas.
+- **Pérdida de Contexto:** A pesar de los avances, pueden "olvidar" información relevante en conversaciones largas.
+- **Privacidad:** El uso de datos sensibles en prompts puede comprometer la confidencialidad.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Riesgos Laborales Reales
+
+**Del "Vibe Coding" al "Vibe Every-ing"**
+* Generar contenido con IA a gran escala que *parece* correcto y se *siente* bien.
+* Nadie lo revisa ni lo entiende a fondo.
+* **Resultado:** Deuda técnica masiva e inmanejable a largo plazo.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### La Paradoja del Junior
+
+* Si la IA automatiza el trabajo básico (junior)...
+* ¿Cómo aprenden los juniors?
+* ¿De dónde saldrán los seniors del futuro capaces de supervisar a la IA?
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Cierre y Futuro
+
+**El cambio de habilidad:**
+De saber las respuestas `$\rightarrow$` Saber hacer las preguntas correctas.
+
+**Ética:**
+* Sesgos algorítmicos.
+* Deepfakes.
+* Responsabilidad humana en el bucle.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" template="" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## ¿Preguntas?
+</div></script></section></div>
+    </div>
+
+    <script src="dist/reveal.js"></script>
+    <script src="plugin/notes/notes.js"></script>
+    <script src="plugin/markdown/markdown.js"></script>
+    <script src="plugin/highlight/highlight.js"></script>
+
+    <script src="plugin/zoom/zoom.js"></script>
+    <script src="plugin/math/math.js"></script>
+    <script src="plugin/mermaid/mermaid.js"></script>
+    <script src="plugin/chart/chart.umd.js"></script>
+    <script src="plugin/chart/plugin.js"></script>
+    <script src="plugin/customcontrols/plugin.js"></script>
+
+    <script>
+        function extend() {
+            const target = {};
+            for (let i = 0; i < arguments.length; i++) {
+                const source = arguments[i];
+                for (const key in source) {
+                    if (source.hasOwnProperty(key)) {
+                        target[key] = source[key];
+                    }
+                }
+            }
+            return target;
+        }
+
+        function isLight(color) {
+            let hex = color.replace('#', '');
+
+            // convert #fff => #ffffff
+            if (hex.length == 3) {
+                hex = `${hex[0]}${hex[0]}${hex[1]}${hex[1]}${hex[2]}${hex[2]}`;
+            }
+
+            const c_r = parseInt(hex.substr(0, 2), 16);
+            const c_g = parseInt(hex.substr(2, 2), 16);
+            const c_b = parseInt(hex.substr(4, 2), 16);
+            const brightness = ((c_r * 299) + (c_g * 587) + (c_b * 114)) / 1000;
+            return brightness > 155;
+        }
+
+        const bgColor = getComputedStyle(document.documentElement).getPropertyValue('--r-background-color').trim();
+
+        if (isLight(bgColor)) {
+            document.body.classList.add('has-light-background');
+        } else {
+            document.body.classList.add('has-dark-background');
+        }
+
+        // default options to init reveal.js
+        const defaultOptions = {
+            controls: true,
+            progress: true,
+            history: true,
+            center: true,
+            transition: 'default', // none/fade/slide/convex/concave/zoom
+            plugins: [
+                RevealMarkdown,
+                RevealHighlight,
+                RevealZoom,
+                RevealNotes,
+                RevealMath.MathJax3,
+                RevealMermaid,
+                RevealChart,
+                RevealCustomControls,
+            ],
+            allottedTime: 120 * 1000,
+            mathjax3: {
+                mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',
+            },
+            markdown: {
+                gfm: true,
+                mangle: true,
+                pedantic: false,
+                smartLists: false,
+                smartypants: false,
+            },
+            mermaid: {
+                theme: isLight ? 'default' : 'dark',
+            },
+            customcontrols: {
+                controls: [
+                ]
+            },
+        };
+
+        if ( pageInIframe() ) {
+            defaultOptions.scrollActivationWidth = 5;
+        }
+
+        // options from URL query string
+        const queryOptions = Reveal().getQueryHash() || {};
+
+        const options = extend(defaultOptions, {"controls":true,"progress":true,"slideNumber":true,"center":true,"transition":"slide","transitionSpeed":"fast","width":960,"height":700,"margin":0.04}, queryOptions);
+    </script>
+
+    <script>
+      Reveal.initialize(options);
+    </script>
+</body>
+
+<!-- created with Slides Extended -->
+</html>
